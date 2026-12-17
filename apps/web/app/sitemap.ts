@@ -7,10 +7,10 @@ import { GUIDES, guidesUpdated } from "@/lib/agency/guides";
 
 // When the service pages' copy last changed. Bump it by hand with the copy
 // (same rule as below: never a build-time "now").
-const SERVICES_UPDATED = "2026-12-08";
+const SERVICES_UPDATED = "2026-12-17";
 // When the home page's own copy or sections last changed (bump by hand); its
 // lastmod is the newer of this and the newest case study it lists.
-const HOME_UPDATED = "2026-12-08";
+const HOME_UPDATED = "2026-12-17";
 
 // Public, stable pages only: the agency, its case studies, the Creator Fit
 // tool's home and concierge page, and the two legal pages Google's consent

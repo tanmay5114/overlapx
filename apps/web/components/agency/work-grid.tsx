@@ -6,6 +6,7 @@ import { Reveal } from "@/components/agency/reveal";
 import { VideoFrame } from "@/components/agency/video-frame";
 import {
   PREVIEW_SLOTS,
+  WORK_CATEGORIES,
   categoryById,
   type PreviewSlot,
   type Project,
@@ -50,6 +51,48 @@ export function WorkGrid({
       {projects.length > 0 && shown.length === 0 ? (
         <p className="text-secondary-foreground">No projects in this category yet.</p>
       ) : null}
+    </div>
+  );
+}
+
+/** Projects shown per section before "See all". Even, so rows stay full. */
+const SECTION_LIMIT = 4;
+
+/**
+ * The unfiltered /work page: one block per style with its own heading, so a
+ * 30-video portfolio reads as a few short shelves instead of one long scroll.
+ * Longer sections link to their filtered view.
+ */
+export function WorkSections({ projects }: { projects: Project[] }) {
+  const sections = WORK_CATEGORIES.map((c) => ({
+    ...c,
+    items: projects.filter((p) => p.category === c.id),
+  })).filter((c) => c.items.length > 0);
+  if (sections.length === 0) return <WorkGrid projects={projects} priority />;
+
+  return (
+    <div className="space-y-20 sm:space-y-28">
+      {sections.map((c, i) => (
+        <section key={c.id} aria-labelledby={`style-${c.id}`}>
+          <div className="mb-8 flex flex-col gap-3 border-t border-default pt-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+            <div>
+              <h2 id={`style-${c.id}`} className="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">
+                {c.title}
+              </h2>
+              <p className="mt-2 max-w-xl text-secondary-foreground">{c.blurb}</p>
+            </div>
+            {c.items.length > SECTION_LIMIT ? (
+              <Link
+                href={`/work?style=${c.id}`}
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 self-start text-sm font-medium text-accent-ink hover:underline sm:self-auto"
+              >
+                See all {c.items.length} <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            ) : null}
+          </div>
+          <WorkGrid projects={c.items} limit={SECTION_LIMIT} priority={i === 0} />
+        </section>
+      ))}
     </div>
   );
 }

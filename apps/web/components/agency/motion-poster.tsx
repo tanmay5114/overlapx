@@ -22,8 +22,8 @@ export function MotionPoster({
       {category === "ai" && <AiPoster />}
       {category === "motion-graphics" && <MotionGraphicsPoster />}
       {category === "hype" && <HypePoster />}
-      {category === "fast-cuts" && <FastCutsPoster />}
-      {category === "others" && <ProductPoster />}
+      {(category === "founder" || category === "events-docs") && <FastCutsPoster />}
+      {category === "breakdowns" && <ProductPoster />}
       {/* film grain + vignette shared by every poster */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.55))]" />
     </div>

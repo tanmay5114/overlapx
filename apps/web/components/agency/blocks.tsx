@@ -25,8 +25,9 @@ const STYLE_WORDS = [
   "Fast cuts",
   "Launch videos",
   "Product walkthroughs",
+  "Founder videos",
   "Explainers",
-  "Event promos",
+  "Event films",
 ];
 
 export function StyleMarquee() {
@@ -76,7 +77,7 @@ export function StylesGrid() {
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {WORK_CATEGORIES.map((c, i) => (
-          <Reveal key={c.id} delay={(i % 3) * 90} className={cn(i === 0 && "lg:col-span-2")}>
+          <Reveal key={c.id} delay={(i % 3) * 90}>
             <Link
               href={`/work?style=${c.id}`}
               className="group relative flex h-full min-h-[300px] flex-col justify-end overflow-hidden rounded-2xl border border-default"

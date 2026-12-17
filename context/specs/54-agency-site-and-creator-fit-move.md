@@ -27,8 +27,10 @@ alongside the site and shares its visual identity.
   - Calendly (primary CTA): https://calendly.com/tanmayjain4477/quick-call
 - Team section: **no** (user, 2026-10-02). Do not add one.
 - Testimonials: real client chat messages only, verbatim (sentence-case capitalisation allowed), shown as Telegram-style threads with name and company. Source screenshots live in `~/overlapx-assets/testimonials/`.
-- Portfolio categories (the user's asset folders): AI, Motion Graphics, Hype,
-  Fast Cuts, Others.
+- Portfolio categories (regrouped 2026-12-17, user request): Motion Graphics,
+  AI Films, Hype & Teasers, Founder Videos, Events & Docs, Breakdowns. "Fast
+  Cuts" and "Others" held one video each and were folded into Hype and Motion
+  Graphics; their old `?style=` links still resolve.
 - Brochure is required, and **must be regenerated (`node scripts/export-deck.mjs`) and deployed in the same change as any content update** (new videos, testimonials, logos, copy). User rule, 2026-10-02.
 
 ## Decisions delegated to Claude

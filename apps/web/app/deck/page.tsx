@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 const SITE = "overlapx.com";
 
 export default function DeckPage() {
-  const featured = featuredProjects(4);
+  const featured = featuredProjects(8);
   const spotlights = spotlightProjects();
   const clients = clientNames();
   const slides: ReactNode[] = [
@@ -202,7 +202,7 @@ function StylesSlide() {
     <Pad>
       <Kicker>What we make</Kicker>
       <Title>Every style the timeline rewards.</Title>
-      <div className="my-auto grid grid-cols-5 gap-[1cqw]">
+      <div className="my-auto grid grid-cols-6 gap-[0.9cqw]">
         {WORK_CATEGORIES.map((c) => (
           <div key={c.id} className="overflow-hidden rounded-[1.2cqw] border border-default bg-surface">
             <StylePoster category={c.id} />
@@ -260,13 +260,13 @@ function WorkSlide({ featured }: { featured: ReturnType<typeof featuredProjects>
       <div className="flex items-end justify-between">
         <div>
           <Kicker>Selected work</Kicker>
-          <Title>Made to be watched on mute, at speed.</Title>
+          <Title className="whitespace-nowrap text-[3.4cqw]">Made to be watched on mute, at speed.</Title>
         </div>
         <a href={`https://${SITE}/work`} className="whitespace-nowrap text-[1.2cqw] text-accent-ink underline-offset-4 hover:underline">
           Watch it all at {SITE}/work
         </a>
       </div>
-      <div className="my-auto grid grid-cols-4 gap-[1.2cqw]">
+      <div className="my-auto grid grid-cols-4 gap-x-[1.2cqw] gap-y-[1.6cqw]">
         {tiles.map((t) => (
           <a key={t.key} href={t.href} className="block">
             <div className="relative aspect-video overflow-hidden rounded-[1cqw] border border-default">

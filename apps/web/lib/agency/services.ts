@@ -94,9 +94,9 @@ export const SERVICES: Service[] = [
     ],
     projectSlugs: [
       "outcome-sports-markets",
+      "1tap-entertainment-finance",
+      "klurb-closes-the-gap",
       "webacy-dd-ai",
-      "cashxchain-launch",
-      "avena-esim",
       "r8-pick-a-side",
       "nosana-gpu-rental",
     ],
@@ -169,16 +169,16 @@ export const SERVICES: Service[] = [
     ],
     projectSlugs: [
       "outcome-sports-markets",
+      "1tap-entertainment-finance",
       "r8-pick-a-side",
-      "webacy-dd-ai",
-      "nosana-gpu-rental",
-      "superteam-map",
-      "build-station-georgia",
+      "klurb-closes-the-gap",
+      "lasthand-fair-launch",
+      "build-station-prague",
     ],
     faqs: [
       {
         q: "Which crypto projects do you work with?",
-        a: "Protocols, trading and prediction markets, security tools, infrastructure, ecosystems and communities. Recent work includes videos for Outcome, R8, Webacy and Nosana.",
+        a: "Protocols, trading and prediction markets, security tools, infrastructure, ecosystems and communities. Recent work includes videos for Outcome, R8, 1tap, Klurb, Lasthand, Webacy and Nosana.",
       },
       {
         q: "Can you explain a complex protocol in a short video?",
@@ -313,11 +313,11 @@ export const SERVICES: Service[] = [
     ],
     projectSlugs: [
       "r8-pick-a-side",
+      "lasthand-fair-launch",
       "outcome-sports-markets",
-      "webacy-dd-ai",
-      "nosana-gpu-rental",
+      "1tap-call-whats-next",
+      "klurb-every-trade-starts-a-clock",
       "superteam-map",
-      "world-teaser",
     ],
     faqs: [
       {

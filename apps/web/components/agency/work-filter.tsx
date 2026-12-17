@@ -5,22 +5,22 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
 import { cn } from "@/lib/utils";
-import { WorkGrid } from "@/components/agency/work-grid";
+import { WorkGrid, WorkSections } from "@/components/agency/work-grid";
 import {
   WORK_CATEGORIES,
-  isWorkCategory,
+  resolveStyle,
   type Project,
   type WorkCategory,
 } from "@/lib/agency/work";
 
 // The /work style filter, read in the browser. Reading ?style= on the server
 // made /work render on every request; here the page is prerendered once and
-// the filter applies after load. The Suspense fallback is the unfiltered view,
-// so the static HTML (and crawlers) get every project.
+// the filter applies after load. The Suspense fallback is the unfiltered view:
+// every section with its first projects. Crawlers reach the rest through the
+// sitemap and each project page's "Next project" link.
 
 function useActiveStyle(): WorkCategory | undefined {
-  const style = useSearchParams().get("style") ?? undefined;
-  return isWorkCategory(style) ? style : undefined;
+  return resolveStyle(useSearchParams().get("style") ?? undefined);
 }
 
 export function WorkFilterNav() {
@@ -33,7 +33,7 @@ export function WorkFilterNav() {
 
 export function FilteredWorkGrid({ projects }: { projects: Project[] }) {
   return (
-    <Suspense fallback={<WorkGrid projects={projects} priority />}>
+    <Suspense fallback={<WorkSections projects={projects} />}>
       <GridFromUrl projects={projects} />
     </Suspense>
   );
@@ -44,7 +44,8 @@ function FilterNavFromUrl() {
 }
 
 function GridFromUrl({ projects }: { projects: Project[] }) {
-  return <WorkGrid projects={projects} category={useActiveStyle()} priority />;
+  const style = useActiveStyle();
+  return style ? <WorkGrid projects={projects} category={style} priority /> : <WorkSections projects={projects} />;
 }
 
 function FilterNav({ active }: { active: WorkCategory | undefined }) {
