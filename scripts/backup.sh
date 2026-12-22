@@ -70,7 +70,11 @@ dump="$WORK/overlapx-$stamp.dump"
 
 step=verify-dump
 # A dump that pg_restore cannot read is no backup: check its table of contents.
-/usr/lib/postgresql/17/bin/pg_restore --list "$dump" | grep -Eq 'TABLE DATA public "?AnalysisRequest'
+# Read the whole list first: piping it into `grep -q` lets grep exit on the
+# first match while pg_restore is still writing, and with pipefail that broken
+# pipe now and then failed a good backup (2026-12-22).
+toc=$(/usr/lib/postgresql/17/bin/pg_restore --list "$dump")
+grep -Eq 'TABLE DATA public "?AnalysisRequest' <<<"$toc"
 
 step=upload-db
 rclone copyto "$dump" "r2:$R2_BUCKET/db/overlapx-$stamp.dump" --s3-no-check-bucket
